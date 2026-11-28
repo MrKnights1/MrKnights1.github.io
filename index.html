@@ -1,241 +1,300 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knight - Developer</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Knight — Software Engineer</title>
+    <meta name="description" content="Knight is a software engineer in Estonia building websites, e-commerce platforms, REST APIs and the IT systems behind them.">
+    <meta name="theme-color" content="#0b0f0e">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Knight — Software Engineer">
+    <meta property="og:description" content="Building modern web solutions, integrating systems, and automating the boring parts.">
+    <meta property="og:url" content="https://mrknights1.github.io/">
+    <meta property="og:image" content="https://mrknights1.github.io/Images/avatar.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <!-- Runs before first paint so the stored or system theme applies without a flash. -->
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch (error) {
+                console.warn('Theme preference storage is unavailable.', error);
+            }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+    <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-    <div id="particles-js"></div>
-    
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-toggle">
-                <i class="fas fa-bars"></i>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="particles" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top"><span class="brand-node" aria-hidden="true"></span>Knight</a>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-button theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" data-theme-toggle hidden>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="/assets/icons.svg#i-sun"></use></svg>
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="/assets/icons.svg#i-moon"></use></svg>
+                </button>
+                <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+                    <svg class="icon icon-menu" aria-hidden="true"><use href="/assets/icons.svg#i-menu"></use></svg>
+                    <svg class="icon icon-close" aria-hidden="true"><use href="/assets/icons.svg#i-x"></use></svg>
+                </button>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#" class="nav-link active" id="home-link">Home</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-            </ul>
         </div>
-    </nav>
-    
-    <button class="theme-toggle">
-        <i class="fas fa-sun"></i>
-    </button>
+    </header>
 
-    <main>
-        <section class="section home">
-            <div class="container">
-                <img src="Images/avatar.png" alt="My Profile Picture" class="profile-pic">
-                <h1>Knight</h1>
-                <div class="typing-text"></div>
-                
-                <div class="circular-menu">
-                    <a href="https://github.com/MrKnights1" class="menu-item github" style="top: 0; left: 50%; transform: translateX(-50%) translateY(-50%)">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
-                <div class="scroll-indicator">
-                    <i class="fas fa-chevron-down"></i>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="section skills-section">
-            <div class="container">
-                <h2 class="reveal">Tech Stack</h2>
-                <div class="skills-container">
-                    <div class="skill-category reveal">
-                        <h3>Development</h3>
-                        <div class="skills-grid">
-                            <div class="skill-item">
-                                <i class="fab fa-js"></i>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fab fa-php"></i>
-                                <span>PHP</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fab fa-node-js"></i>
-                                <span>Node.js</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fab fa-python"></i>
-                                <span>Python</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-database"></i>
-                                <span>MySQL</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-code"></i>
-                                <span>REST API</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-bolt"></i>
-                                <span>Bun</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-robot"></i>
-                                <span>Prompt Engineering</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-category reveal">
-                        <h3>Infrastructure</h3>
-                        <div class="skills-grid">
-                            <div class="skill-item">
-                                <i class="fab fa-docker"></i>
-                                <span>Docker</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fab fa-linux"></i>
-                                <span>Linux</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fab fa-windows"></i>
-                                <span>Windows Server</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-network-wired"></i>
-                                <span>Active Directory</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-server"></i>
-                                <span>DNS/DHCP</span>
-                            </div>
-                            <div class="skill-item">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Zabbix</span>
-                            </div>
-                        </div>
+    <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="container hero-inner">
+                <img class="hero-avatar" src="/Images/avatar-256.webp" width="160" height="160" alt="Knight's avatar, a hooded figure">
+                <div class="hero-copy">
+                    <h1 id="hero-title">Hi, I'm Knight</h1>
+                    <p class="hero-role">
+                        <span class="sr-only">Software Engineer, Full-Stack Developer and IT Systems Specialist</span>
+                        <span class="typed" aria-hidden="true" data-typed='["Software Engineer", "Full-Stack Developer", "IT Systems Specialist"]'>Software Engineer</span>
+                    </p>
+                    <p class="hero-tagline">Building modern web solutions, integrating systems, and automating the boring parts.</p>
+                    <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Currently at Provecom OÜ</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">View projects</a>
+                        <a class="button button-ghost" href="https://github.com/MrKnights1">
+                            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-github"></use></svg>
+                            GitHub
+                        </a>
                     </div>
                 </div>
             </div>
+            <a class="scroll-cue" href="#skills" aria-label="Skip to tech stack">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"></use></svg>
+            </a>
         </section>
 
-        <section id="experience" class="section experience-section">
+        <section class="section" id="skills" aria-labelledby="skills-title">
             <div class="container">
-                <h2 class="reveal">Experience</h2>
-                <div class="timeline">
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3>Web Developer</h3>
-                            <span class="timeline-date">Provecom OÜ · Nov 2025 - Present</span>
+                <h2 id="skills-title">Tech stack</h2>
+                <dl class="stack">
+                    <div class="stack-row reveal">
+                        <dt>Languages</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-javascript"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-javascript"></use></svg>JavaScript</li>
+                                <li class="chip logo-typescript"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-typescript"></use></svg>TypeScript</li>
+                                <li class="chip logo-php"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-php"></use></svg>PHP</li>
+                                <li class="chip logo-python"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-python"></use></svg>Python</li>
+                                <li class="chip logo-gnubash"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-gnubash"></use></svg>Bash</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>Frontend and backend</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-react"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-react"></use></svg>React</li>
+                                <li class="chip logo-nodedotjs"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-nodedotjs"></use></svg>Node.js</li>
+                                <li class="chip logo-bun"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-bun"></use></svg>Bun</li>
+                                <li class="chip logo-express"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-express"></use></svg>Express</li>
+                                <li class="chip logo-laravel"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-laravel"></use></svg>Laravel</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-left-right"></use></svg>REST API</li>
+                                <li class="chip logo-swagger"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-swagger"></use></svg>Swagger</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>Databases and ORMs</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-mysql"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-mysql"></use></svg>MySQL</li>
+                                <li class="chip logo-mariadb"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-mariadb"></use></svg>MariaDB</li>
+                                <li class="chip logo-sqlite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-sqlite"></use></svg>SQLite</li>
+                                <li class="chip logo-sequelize"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-sequelize"></use></svg>Sequelize</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>Testing</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-jest"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-jest"></use></svg>Jest</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-drama"></use></svg>Playwright</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>DevOps and tools</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-docker"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-docker"></use></svg>Docker</li>
+                                <li class="chip logo-git"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-git"></use></svg>Git</li>
+                                <li class="chip logo-github"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-github"></use></svg>GitHub</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>Systems and networking</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-linux"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-linux"></use></svg>Linux</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-server"></use></svg>Windows Server</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-network"></use></svg>Active Directory</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-globe"></use></svg>DNS and DHCP</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-activity"></use></svg>Zabbix</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="stack-row reveal">
+                        <dt>AI and tooling</dt>
+                        <dd>
+                            <ul class="chips">
+                                <li class="chip logo-claude"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-claude"></use></svg>Claude</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-message-square"></use></svg>ChatGPT</li>
+                                <li class="chip logo-googlegemini"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-googlegemini"></use></svg>Gemini</li>
+                                <li class="chip logo-githubcopilot"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-githubcopilot"></use></svg>GitHub Copilot</li>
+                                <li class="chip"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-pen-line"></use></svg>Prompt engineering</li>
+                            </ul>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section" id="experience" aria-labelledby="experience-title">
+            <div class="container">
+                <h2 id="experience-title">Experience</h2>
+                <ol class="timeline">
+                    <li class="timeline-item is-current reveal">
+                        <p class="timeline-when"><time datetime="2025-11">Nov 2025</time> to present</p>
+                        <div class="timeline-body">
+                            <h3>Web Developer <span class="badge">Now</span></h3>
+                            <p class="timeline-org">Provecom OÜ</p>
                             <p>Website and e-commerce platform development. Building modern web solutions for clients.</p>
                         </div>
-                    </div>
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
+                    </li>
+                    <li class="timeline-item reveal">
+                        <p class="timeline-when"><time datetime="2025-06">Jun 2025</time> to <time datetime="2025-10">Oct 2025</time></p>
+                        <div class="timeline-body">
                             <h3>Software Developer</h3>
-                            <span class="timeline-date">Diara Infra · Jun 2025 - Oct 2025 · Internship</span>
+                            <p class="timeline-org">Diara Infra, internship</p>
                             <p>Full-stack development and systems integration. Built REST APIs, browser extensions, and automated workflows. Managed Docker environments and handled database migrations.</p>
                         </div>
-                    </div>
-                    <div class="timeline-item reveal">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
+                    </li>
+                    <li class="timeline-item reveal">
+                        <p class="timeline-when"><time datetime="2023-10">Oct 2023</time> to <time datetime="2024-04">Apr 2024</time></p>
+                        <div class="timeline-body">
                             <h3>IT Specialist</h3>
-                            <span class="timeline-date">Põhja-Sakala Municipality · Oct 2023 - Apr 2024 · Internship</span>
+                            <p class="timeline-org">Põhja-Sakala Municipality, internship</p>
                             <p>Configured and managed Zabbix monitoring, Active Directory, DHCP, and DNS servers. Planned and implemented VLANs. Hardware setup and maintenance.</p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <section id="projects" class="section projects-section">
-            <div class="container projects-container">
-                <h2 class="reveal">Projects</h2>
-                <div class="loading-projects">
-                    <div class="loader"></div>
-                    <p>Loading projects from GitHub...</p>
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-head">
+                    <h2 id="projects-title">Projects</h2>
+                    <a class="text-link" href="https://github.com/MrKnights1?tab=repositories">See all on GitHub</a>
                 </div>
-                <div class="project-grid" style="display: none;">
-                    <!-- Fallback cards if GitHub API fails -->
-                    <div class="project-card reveal">
-                        <h3>bank-api</h3>
-                        <p>Full-stack banking application backend.</p>
-                        <div class="tech-stack">
-                            <span class="tech">JavaScript</span>
-                            <span class="tech">Node.js</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/bank-api" class="button">View Project</a>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <h3>bank-frontend</h3>
-                        <p>Banking application frontend interface.</p>
-                        <div class="tech-stack">
-                            <span class="tech">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/bank-frontend" class="button">View Project</a>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <h3>calendly-clone-api</h3>
-                        <p>Scheduling and calendar API clone.</p>
-                        <div class="tech-stack">
-                            <span class="tech">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/calendly-clone-api" class="button">View Project</a>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <h3>claude-config</h3>
-                        <p>Standard configuration for Claude Code projects.</p>
-                        <div class="tech-stack">
-                            <span class="tech">Shell</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/claude-config" class="button">View Project</a>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <h3>shoptest</h3>
-                        <p>E-commerce application built with Laravel.</p>
-                        <div class="tech-stack">
-                            <span class="tech">PHP</span>
-                            <span class="tech">Laravel</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/shoptest" class="button">View Project</a>
-                    </div>
-
-                    <div class="project-card reveal">
-                        <h3>bind9-dns</h3>
-                        <p>DNS server configuration and setup.</p>
-                        <div class="tech-stack">
-                            <span class="tech">Shell</span>
-                            <span class="tech">DevOps</span>
-                        </div>
-                        <a href="https://github.com/MrKnights1/bind9-dns" class="button">View Project</a>
-                    </div>
-                </div>
+                <!-- Saved snapshot of the GitHub data; js/projects.js replaces it with live data when the API responds. -->
+                <ul class="projects" data-projects>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/claude-config">claude-config</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">Standard CLAUDE.md configuration for Claude Code projects - install with one command</p>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="Shell" aria-hidden="true"></span>Shell</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>3<span class="sr-only"> stars</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/fivem-minigames">fivem-minigames</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">FiveM hacking minigames collection</p>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="JavaScript" aria-hidden="true"></span>JavaScript</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>1<span class="sr-only"> star</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/listen-together">listen-together</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">Self-hosted listening room: friends paste YouTube songs and playlists into one fair, shared queue, and everyone hears the same moment.</p>
+                        <ul class="project-topics">
+                            <li>bun</li>
+                            <li>discord-oauth</li>
+                            <li>music-player</li>
+                        </ul>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="TypeScript" aria-hidden="true"></span>TypeScript</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>0<span class="sr-only"> stars</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/uptime">uptime</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">Uptime monitoring with workspaces, live dashboards and email alerts.</p>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="TypeScript" aria-hidden="true"></span>TypeScript</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>0<span class="sr-only"> stars</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/xss-demo">xss-demo</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">XSS security testing lab - demonstrates stored XSS, session hijacking, and cookie theft with vulnerable demo app and attack receiver</p>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="JavaScript" aria-hidden="true"></span>JavaScript</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>0<span class="sr-only"> stars</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                    <li class="project reveal">
+                        <h3 class="project-name"><a class="project-link" href="https://github.com/MrKnights1/mp4player">mp4player</a></h3>
+                        <svg class="icon project-external" aria-hidden="true"><use href="/assets/icons.svg#i-external-link"></use></svg>
+                        <p class="project-description">24/7 fullscreen video player for store displays and legacy TVs - PHP-based with admin panel, works over HTTP</p>
+                        <p class="project-meta">
+                            <span class="project-language"><span class="language-dot" data-language="PHP" aria-hidden="true"></span>PHP</span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-star"></use></svg>0<span class="sr-only"> stars</span></span>
+                            <span class="project-stat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-git-fork"></use></svg>0<span class="sr-only"> forks</span></span>
+                        </p>
+                    </li>
+                </ul>
             </div>
         </section>
-
-        <footer class="footer-section">
-            <div class="container footer-content">
-                <div class="footer-social">
-                    <a href="https://github.com/MrKnights1" target="_blank"><i class="fab fa-github"></i></a>
-                </div>
-                <p class="footer-text">© <span id="current-year"></span> Knight. All rights reserved.</p>
-            </div>
-        </footer>
     </main>
 
-    <button class="back-to-top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Knight</p>
+            <a class="text-link" href="https://github.com/MrKnights1">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#si-github"></use></svg>
+                GitHub
+            </a>
+        </div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="script.js"></script>
+    <a class="to-top" href="#top" aria-label="Back to top" data-to-top>
+        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up"></use></svg>
+    </a>
 </body>
 </html>
